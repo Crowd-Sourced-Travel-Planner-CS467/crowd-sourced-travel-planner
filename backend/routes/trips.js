@@ -210,4 +210,52 @@ router.post("/:trip_id/experiences", authenticateToken, async (req, res) => {
   }
 });
 
+
+// Remove an experience from a trip
+router.delete("/:trip_id/experiences/:experience_id", authenticateToken, async (req, res) => {
+  const { trip_id, experience_id } = req.params;
+  const user_id = req.user.user_id;
+
+  try {
+    // Verify that the trip belongs to the logged-in user
+    const trip = await pool.query(
+      `SELECT trip_id
+       FROM public.trips
+       WHERE trip_id = $1 AND user_id = $2`,
+      [trip_id, user_id]
+    );
+
+    if (trip.rowCount === 0) {
+      return res.status(404).json({
+        error: "Trip not found or you do not have permission to access it."
+      });
+    }
+
+    // Remove the experience from the trip
+    const result = await pool.query(
+      `DELETE FROM public.trip_experiences
+       WHERE trip_id = $1 AND experience_id = $2
+       RETURNING *`,
+      [trip_id, experience_id]
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({
+        error: "This experience is not linked to the trip."
+      });
+    }
+
+    res.json({
+      message: "Experience removed from trip successfully."
+    });
+
+  } catch (err) {
+    console.error("Error removing experience from trip:", err);
+    res.status(500).json({
+      error: "Failed to remove experience from trip."
+    });
+  }
+});
+
+
 module.exports = router;
