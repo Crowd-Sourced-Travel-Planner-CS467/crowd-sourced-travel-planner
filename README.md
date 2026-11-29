@@ -1,4 +1,3 @@
-
 # Crowd-Sourced Travel Planner
 
 ## Getting started
@@ -20,7 +19,7 @@
 
 ## Database Setup
 
-1. Sign up for a free account at [supabase.com](https://supabase.com/) and create a new project.
+1. Sign up for an account at [supabase.com](https://supabase.com/) and create a new project.
 2. Open the SQL Editor, copy the contents of database/schema.sql into the editor, and click Run.
 3. Verify that the tables were created in the Table Editor.
 
@@ -36,11 +35,7 @@
 
 2. In Supabase, click Connect, select **Session Pooler** under **Connection Method**, and copy the **Connection String**.
 
-   ```text
-   postgresql://postgres.abcdefg:[YOUR-PASSWORD]@aws-0-us-west-1.pooler.supabase.com:5432/postgres
-   ```
-
-3. Get a Geoapify API key by creating a free account at [geoapify.com](https://www.geoapify.com/).
+3. Get a Geoapify API key by creating an account at [geoapify.com](https://www.geoapify.com/).
 
 4. Generate a secure JWT secret by running:
 
@@ -48,9 +43,13 @@
    node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
    ```
 
-5. Open backend/.env and fill in the environment variables. For DATABASE_URL, use your Supabase connection string and replace [YOUR-PASSWORD] with your database password.
+5. Configure email functionality:
+   - Create an account at [SendLiberty](https://sendliberty.com/) and obtain an API key.
+   - Set the GMAIL_USER environment variable to the Gmail address used to send password reset emails.
 
-6. Start the backend:
+6. Open backend/.env and fill in the environment variables.
+
+7. Start the backend:
 
    ```bash
    npm run dev

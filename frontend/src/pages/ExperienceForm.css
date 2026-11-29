@@ -224,10 +224,10 @@ document the GenAI interaction that led to ExperienceView.jsx and parts of Exper
 }
 
 .experience-preview-image {
+    display: block;
     width: 100%;
-    height: 220px;
+    max-height: 240px;
     object-fit: contain;
-    background-color: #f3f4f6;
     border-radius: 8px;
 }
 
@@ -298,8 +298,9 @@ document the GenAI interaction that led to ExperienceView.jsx and parts of Exper
 .experience-view-image {
     display: block;
     width: 100%;
-    max-height: 420px;
-    object-fit: contain;
+    height: 420px;
+    object-fit: cover;
+    object-position: center;
     border-radius: 8px;
     background: #f3f4f6;
 }

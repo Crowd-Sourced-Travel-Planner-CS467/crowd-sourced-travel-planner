@@ -23,6 +23,8 @@
 .discovery-actions button,
 .discovery-pagination button,
 .discovery-results button {
+  box-sizing: border-box;
+  min-width: 0;
   padding: .65rem;
   border: 1px solid #9aa9b8;
   border-radius: .4rem;

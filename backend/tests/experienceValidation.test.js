@@ -3,6 +3,7 @@
 // This transcript https://docs.google.com/document/d/13X01sMsMOhjlLOLURQMMhm94s9a2zac8OnuDPs4kJUc/edit?tab=t.0
 // documents the GenAI interaction that led to the code in experienceCleaning.js, experienceValidation.js, and experienceValidation.test.js.
 
+// Run command: cd backend && node --test tests/experienceValidation.test.js
 
 const { describe, test } = require("node:test");
 const assert = require("node:assert");
