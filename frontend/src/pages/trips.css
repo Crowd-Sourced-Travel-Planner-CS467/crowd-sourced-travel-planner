@@ -303,3 +303,29 @@
     margin-bottom: 5px;
   }
 }
+
+
+.remove-experience-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px;
+  padding: 0 !important;
+  margin-left: 8px;
+  border: 2px solid #dc3545 !important;
+  border-radius: 50% !important;
+  background: white !important;
+  color: #dc3545 !important;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1;
+  cursor: pointer;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.remove-experience-button:hover {
+  background: #ffe5e5 !important;
+}

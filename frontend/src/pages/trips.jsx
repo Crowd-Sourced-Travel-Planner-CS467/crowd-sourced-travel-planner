@@ -110,6 +110,35 @@ async function deleteTrip(tripId) {
 }
 
 
+  // Remove an experience from a trip
+  async function removeExperience(tripId, experienceId) {
+    try {
+      const response = await fetch(
+        `/api/trips/${tripId}/experiences/${experienceId}`,
+        {
+          method: 'DELETE',
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem('token')}`,
+          },
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to remove experience.');
+      }
+
+      // Refresh trips to update the displayed experiences
+      await fetchTrips();
+    } catch (error) {
+      console.error('Error removing experience:', error);
+      alert('Unable to remove experience. Please try again.');
+    }
+  }
+
+
+
       // Start editing a trip name
     function handleEdit(trip) {
       setEditingTripId(trip.trip_id);
@@ -253,6 +282,18 @@ async function saveTripName(tripId) {
           <Link to={`/experiences/${experience.experience_id}`}>
             {experience.title}
           </Link>
+
+          <button
+            type="button"
+            className="remove-experience-button"
+            onClick={() =>
+              removeExperience(trip.trip_id, experience.experience_id)
+            }
+            aria-label={`Remove ${experience.title} from ${trip.trip_name}`}
+            title="Remove experience from trip"
+          >
+            −
+          </button>
         </li>
       ))}
     </ul>
