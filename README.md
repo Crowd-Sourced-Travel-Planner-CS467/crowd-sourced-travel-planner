@@ -43,9 +43,7 @@
    node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
    ```
 
-5. Configure email functionality:
-   - Create an account at [SendLiberty](https://sendliberty.com/) and obtain an API key.
-   - Set the GMAIL_USER environment variable to the Gmail address used to send password reset emails.
+5. Configure email functionality by creating an account at [sendliberty.com](https://sendliberty.com/). Connect the Gmail account you want to use for password reset emails and generate an API key.
 
 6. Open backend/.env and fill in the environment variables.
 
