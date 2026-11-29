@@ -5,14 +5,41 @@ const crypto = require("crypto");
 const { Resend } = require("resend");
 const pool = require("../db");
 const router = express.Router();
-const resend = new Resend(process.env.RESEND_API_KEY);
+// const resend = new Resend(process.env.RESEND_API_KEY);
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SALT_ROUNDS = 12;
 const JWT_SECRET = process.env.JWT_SECRET || "change_this_secret_in_production";
 const JWT_EXPIRES_IN = "7d";
-const RESEND_FROM = process.env.RESEND_FROM;
+// const RESEND_FROM = process.env.RESEND_FROM;
 const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
 const RESET_TOKEN_EXPIRY_MINUTES = 30;
+
+// Replace Resend setup with:
+async function sendEmail({ to, subject, html }) {
+  const response = await fetch("https://sendliberty.com/api/send", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.SENDLIBERTY_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: `"Crowd-Sourced Travel Planner" <${process.env.GMAIL_USER}>`,
+      to,
+      subject,
+      html,
+    }),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.message || result.error || `Email API failed: ${response.status}`
+    );
+  }
+
+  return result;
+}
 
 //Helpers
 function validateRegistration({ email, password, full_name }) {
@@ -186,10 +213,9 @@ router.post("/forgot-password", async (req, res) => {
     console.log("[forgot-password] Token stored. Expires at:", expiresAt);
     const resetLink = `${FRONTEND_URL}/reset-password?token=${rawToken}`;
     console.log("[forgot-password] Reset link:", resetLink);
-    console.log("[forgot-password] Sending email via Resend — from:", RESEND_FROM, "to:", normalizedEmail);
-    const emailResult = await resend.emails.send({
-      from: RESEND_FROM,
-      to: process.env.RESEND_TEST_TO || normalizedEmail,
+    // console.log("[forgot-password] Sending email via Resend — from:", RESEND_FROM, "to:", normalizedEmail);
+    const emailResult = await sendEmail({
+      to: normalizedEmail,
       subject: "Reset your password — Crowd-Sourced Travel Planner",
       html: `
         <div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:32px 24px">
