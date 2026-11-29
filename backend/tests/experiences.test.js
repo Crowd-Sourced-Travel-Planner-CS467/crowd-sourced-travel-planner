@@ -18,6 +18,8 @@
 // These transcripts https://chatgpt.com/share/6aff3dab-2534-83e9-ad94-956e4c2a3ee3 and https://chatgpt.com/share/6aff3e47-c2c8-83ea-917d-1db944c50533
 // document the GenAI interaction that led to the code for incorporating user authentication in experiences.test.js
 
+// Run command: cd backend && node --test tests/experiences.test.js
+
 const { describe, test, before, after, beforeEach, afterEach, mock } = require("node:test");
 const assert = require("node:assert");
 const express = require("express");
